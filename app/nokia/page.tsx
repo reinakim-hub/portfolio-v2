@@ -48,7 +48,7 @@ export default function Nokia() {
       right={
         <CaseStudySummary
           previousCaseStudy={{ label: "SAP", href: "/sap" }}
-          nextCaseStudy={{ label: "Simplii Financial", href: "/simpliifinancial" }}
+          nextCaseStudy={{ label: "Am I Nima", href: "/am-i-nima" }}
           summary={
             <>
               I contributed to Nokia&rsquo;s shared design system through
@@ -246,7 +246,7 @@ export default function Nokia() {
           <Reveal>
             <CaseStudyNextNav
               previous={{ label: "SAP", href: "/sap" }}
-              next={{ label: "Simplii Financial", href: "/simpliifinancial" }}
+              next={{ label: "Am I Nima", href: "/am-i-nima" }}
             />
           </Reveal>
         </>

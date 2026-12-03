@@ -46,7 +46,7 @@ export default function SimpliiFinancial() {
       }
       right={
         <CaseStudySummary
-          previousCaseStudy={{ label: "Nokia", href: "/nokia" }}
+          previousCaseStudy={{ label: "SG Live Interpreter", href: "/sg" }}
           nextCaseStudy={{ label: "Strange Sounds From Beyond", href: "/ssfb" }}
           summary={
             <>
@@ -638,7 +638,7 @@ export default function SimpliiFinancial() {
 
           <Reveal>
             <CaseStudyNextNav
-              previous={{ label: "Nokia", href: "/nokia" }}
+              previous={{ label: "SG Live Interpreter", href: "/sg" }}
               next={{
                 label: "Strange Sounds From Beyond",
                 href: "/ssfb",
