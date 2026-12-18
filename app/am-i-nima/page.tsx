@@ -418,7 +418,7 @@ export default function AmINima() {
                 id="synthesizing-findings"
                 title="Synthesizing 14 testers into findings"
                 paragraphs={[
-                  "After the window closed, I compiled every tester's Wave 3 responses — First Playthrough and, where applicable, Returning & Repeat — plus the five interview notes into a single findings document, organized the same way the surveys were: overall, then Run 1, Run 2, and Run 3, each split into positive and negative patterns with an anonymized tester quote under each one.",
+                  "After the window closed, I compiled every tester's Wave 3 responses — First Playthrough and, where applicable, Returning & Repeat — plus the five interview notes into a single findings document, organized the same way the surveys were: overall, then Run 1, Run 2, and Run 3, each split into positive and negative patterns with a supporting tester quote under each one.",
                   <>
                     The headline numbers came straight out of the structured
                     questions: 14 testers total across Wave 3 (12 in Run 1, 8
