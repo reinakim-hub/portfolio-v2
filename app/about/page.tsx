@@ -24,8 +24,9 @@ export default function About() {
             </h1>
             <p className="copy-body mt-4 text-body">
               I enjoy designing interfaces that feel intuitive and look
-              engaging. I recently completed my UX Design internship at SAP
-              and am open to new opportunities.
+              engaging. After my 13-month UX Design internship at SAP, I have
+              been working freelance on playtest research and an app
+              redesign, and I am open to new opportunities.
             </p>
           </Reveal>
 

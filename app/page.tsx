@@ -168,9 +168,9 @@ export default function Home() {
               <p
                 className={`copy-body w-full max-w-[20rem] xl:w-[calc(100%+0.5rem)] text-body ${REVEAL.introduction}`}
               >
-                Focused on design systems and
-                interaction patterns for SaaS products, with experience
-                building component libraries at Nokia and SAP.
+                Focused on accessibility and design systems, with
+                experience at SAP and Nokia and recent freelance work in
+                playtest research and app redesign.
               </p>
               <HoverExpandPhoto
                 src="/images/reina-illustration.png"

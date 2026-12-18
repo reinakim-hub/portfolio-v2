@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import SectionLabel from "@/components/SectionLabel";
 import EyebrowLabel from "@/components/EyebrowLabel";
 import CaseStudySidebar from "@/components/CaseStudySidebar";
@@ -57,19 +58,10 @@ export default function Sap() {
         <>
           <CaseStudyOpening>
             <figure className="w-full">
-              <video
+              <BackgroundVideo
                 src="/images/SAP%20intro%20video.mp4"
-                aria-label="SAP Design overview"
-                className="pointer-events-none block aspect-video h-auto w-full object-contain"
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls={false}
-                disablePictureInPicture
-                disableRemotePlayback
-                tabIndex={-1}
-                preload="auto"
+                label="SAP Design overview video"
+                className="aspect-video object-contain"
               />
               <figcaption className="copy-caption mt-3 text-muted">
                 Video by SAP ·{" "}

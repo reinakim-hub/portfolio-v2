@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import CaseStudySidebar from "@/components/CaseStudySidebar";
 import CaseStudyFigure from "@/components/CaseStudyFigure";
 import CaseStudyOpening from "@/components/CaseStudyOpening";
@@ -62,21 +63,11 @@ export default function SimpliiFinancial() {
       middle={
         <>
           <CaseStudyOpening>
-            <video
+            <BackgroundVideo
               src="/images/Simplii%20Learn.mp4"
-              aria-label="Simplii Learn prototype overview"
+              label="Simplii Learn prototype overview video"
               width={1920}
               height={1080}
-              className="pointer-events-none block h-auto w-full"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls={false}
-              disablePictureInPicture
-              disableRemotePlayback
-              tabIndex={-1}
-              preload="auto"
             />
           </CaseStudyOpening>
 
