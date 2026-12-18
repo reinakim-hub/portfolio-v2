@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VimeoBackgroundVideo } from "@/components/BackgroundVideo";
 import EyebrowLabel from "@/components/EyebrowLabel";
 import CaseStudySidebar from "@/components/CaseStudySidebar";
 import CaseStudyFigure from "@/components/CaseStudyFigure";
@@ -48,7 +49,7 @@ export default function Nokia() {
       right={
         <CaseStudySummary
           previousCaseStudy={{ label: "SAP", href: "/sap" }}
-          nextCaseStudy={{ label: "Simplii Financial", href: "/simpliifinancial" }}
+          nextCaseStudy={{ label: "Am I Nima", href: "/am-i-nima" }}
           summary={
             <>
               I contributed to Nokia&rsquo;s shared design system through
@@ -66,17 +67,10 @@ export default function Nokia() {
               shared opening wrapper and its scroll cue unchanged. */}
           <CaseStudyOpening>
             <figure className="w-full">
-              <iframe
-                src="https://player.vimeo.com/video/997847814?h=acca60c00d&background=1&autoplay=1&loop=1&muted=1&controls=0"
-                title="Nokia Design System overview"
-                width={1920}
-                height={1080}
-                // This background player has no controls. Keep pointer
-                // movement on the page so the trailing cursor can follow.
-                className="pointer-events-none aspect-video h-auto w-full border-0"
-                tabIndex={-1}
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
+              <VimeoBackgroundVideo
+                videoId="997847814"
+                hash="acca60c00d"
+                title="Nokia Design System overview video"
               />
               <figcaption className="copy-caption mt-3 text-muted">
                 Video by Nokia ·{" "}
@@ -121,7 +115,7 @@ export default function Nokia() {
                     IoT, and digital health.
                   </p>
                   <p>
-                    As a Junior UX Designer, I have collaborated with a dynamic
+                    As a Junior UX Designer, I collaborated with a dynamic
                     team of developers and designers to create and maintain the
                     internal design system for multiple Nokia digital products.
                   </p>
@@ -246,7 +240,7 @@ export default function Nokia() {
           <Reveal>
             <CaseStudyNextNav
               previous={{ label: "SAP", href: "/sap" }}
-              next={{ label: "Simplii Financial", href: "/simpliifinancial" }}
+              next={{ label: "Am I Nima", href: "/am-i-nima" }}
             />
           </Reveal>
         </>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import CaseStudySidebar from "@/components/CaseStudySidebar";
 import CaseStudyOpening from "@/components/CaseStudyOpening";
 import CaseStudySummary from "@/components/CaseStudySummary";
@@ -57,21 +58,11 @@ export default function Ssfb() {
       middle={
         <>
           <CaseStudyOpening>
-            <video
+            <BackgroundVideo
               src="/images/SSFB.mp4"
-              aria-label="Strange Sounds from Beyond microsite overview"
+              label="Strange Sounds from Beyond microsite overview video"
               width={1920}
               height={1080}
-              className="pointer-events-none block h-auto w-full"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls={false}
-              disablePictureInPicture
-              disableRemotePlayback
-              tabIndex={-1}
-              preload="auto"
             />
           </CaseStudyOpening>
 
@@ -270,7 +261,7 @@ export default function Ssfb() {
           <div className="mt-16">
             <Reveal>
               <ProseColumn>
-                <PullQuote weight="bold">
+                <PullQuote>
                   How might we provide compelling experience with sound
                   interaction in order to inspire site visitors unfamiliar
                   with the festival to attend the festival in person?

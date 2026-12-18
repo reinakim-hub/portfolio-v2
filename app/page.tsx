@@ -105,10 +105,12 @@ const THUMBNAIL_HEIGHT = "xl:@min-[620px]:h-[calc((100dvh-433px)/2)]";
 // actual rendered width is comfortably above this threshold even at its
 // new, slightly narrower `2.1fr` share, so all four thumbnails render as
 // a real 2×2 grid, not stacked. `gap-y-12` (48px) is the mobile/stacked-
-// card gap, dropped to 0 once the two-up layout engages (there's no
-// second row at that point).
+// card gap, reduced to `gap-y-10` (40px) once the two-up layout engages:
+// Professional work now has two rows (SAP/Nokia, Am I Nima/SG), and
+// with six projects Home scrolls natively rather than shrinking every
+// thumbnail to fit one viewport (`THUMBNAIL_HEIGHT` keeps its two-row size).
 const PROJECT_GRID =
-  "mt-6 grid grid-cols-1 gap-y-12 @min-[620px]:grid-cols-2 @min-[620px]:gap-x-8 @min-[620px]:gap-y-0 xl:mt-4";
+  "mt-6 grid grid-cols-1 gap-y-12 @min-[620px]:grid-cols-2 @min-[620px]:gap-x-8 @min-[620px]:gap-y-10 xl:mt-4";
 
 // Section labels ("Professional work", "Academic projects"): small, quiet
 // captions rather than headings that compete with the project captions
@@ -117,7 +119,7 @@ const PROJECT_GRID =
 const SECTION_HEADING = "text-sm font-normal text-muted";
 
 // Home's entrance: content and divider groups start 40ms apart, with
-// 400ms animations. The last group finishes at 840ms, matching About's brisk entrance.
+// 400ms animations. The last group finishes at 920ms, matching About's brisk entrance.
 // Dividers fade in place; content retains its small upward reveal.
 // Named, literal class strings (not a computed delay template) since Tailwind's class
 // scanner needs literal text to find the arbitrary `[animation-delay:…]`
@@ -134,11 +136,13 @@ const REVEAL = {
   selectedWorkLabel: "home-reveal [animation-delay:160ms]",
   sapCard: "home-reveal [animation-delay:200ms]",
   nokiaCard: "home-reveal [animation-delay:240ms]",
-  sectionDivider: "home-rule-reveal [animation-delay:280ms]",
-  academicProjectsLabel: "home-reveal [animation-delay:320ms]",
-  simpliiCard: "home-reveal [animation-delay:360ms]",
-  ssfbCard: "home-reveal [animation-delay:400ms]",
-  contactsAvailability: "home-reveal [animation-delay:440ms]",
+  nimaCard: "home-reveal [animation-delay:280ms]",
+  sgCard: "home-reveal [animation-delay:320ms]",
+  sectionDivider: "home-rule-reveal [animation-delay:360ms]",
+  academicProjectsLabel: "home-reveal [animation-delay:400ms]",
+  simpliiCard: "home-reveal [animation-delay:440ms]",
+  ssfbCard: "home-reveal [animation-delay:480ms]",
+  contactsAvailability: "home-reveal [animation-delay:520ms]",
 } as const;
 
 export default function Home() {
@@ -164,9 +168,9 @@ export default function Home() {
               <p
                 className={`copy-body w-full max-w-[20rem] xl:w-[calc(100%+0.5rem)] text-body ${REVEAL.introduction}`}
               >
-                Focused on design systems and
-                interaction patterns for SaaS products, with experience
-                building component libraries at Nokia and SAP.
+                Focused on accessibility and design systems, with
+                experience at SAP and Nokia and recent freelance work in
+                playtest research and app redesign.
               </p>
               <HoverExpandPhoto
                 src="/images/reina-illustration.png"
@@ -216,6 +220,28 @@ export default function Home() {
                     descriptor="Components & accessibility"
                     image="/images/Nokia Logo.png"
                     project="nokia"
+                    imageHeightClassName={THUMBNAIL_HEIGHT}
+                  />
+                </div>
+
+                <div className={REVEAL.nimaCard}>
+                  <ProjectHighlight
+                    href="/am-i-nima"
+                    company="Am I Nima"
+                    descriptor="Playtest research"
+                    image="/images/nima-hero.webp"
+                    project="nima"
+                    imageHeightClassName={THUMBNAIL_HEIGHT}
+                  />
+                </div>
+
+                <div className={REVEAL.sgCard}>
+                  <ProjectHighlight
+                    href="/sg"
+                    company="SG Live Interpreter"
+                    descriptor="AI app redesign"
+                    image="/images/sg-thumbnail-en.webp"
+                    project="sg"
                     imageHeightClassName={THUMBNAIL_HEIGHT}
                   />
                 </div>

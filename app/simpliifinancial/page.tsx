@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import CaseStudySidebar from "@/components/CaseStudySidebar";
 import CaseStudyFigure from "@/components/CaseStudyFigure";
 import CaseStudyOpening from "@/components/CaseStudyOpening";
@@ -46,7 +47,7 @@ export default function SimpliiFinancial() {
       }
       right={
         <CaseStudySummary
-          previousCaseStudy={{ label: "Nokia", href: "/nokia" }}
+          previousCaseStudy={{ label: "SG Live Interpreter", href: "/sg" }}
           nextCaseStudy={{ label: "Strange Sounds From Beyond", href: "/ssfb" }}
           summary={
             <>
@@ -62,21 +63,11 @@ export default function SimpliiFinancial() {
       middle={
         <>
           <CaseStudyOpening>
-            <video
+            <BackgroundVideo
               src="/images/Simplii%20Learn.mp4"
-              aria-label="Simplii Learn prototype overview"
+              label="Simplii Learn prototype overview video"
               width={1920}
               height={1080}
-              className="pointer-events-none block h-auto w-full"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls={false}
-              disablePictureInPicture
-              disableRemotePlayback
-              tabIndex={-1}
-              preload="auto"
             />
           </CaseStudyOpening>
 
@@ -215,7 +206,7 @@ export default function SimpliiFinancial() {
           <div className="mt-16">
             <Reveal>
               <ProseColumn>
-                <PullQuote weight="bold">
+                <PullQuote>
                   How might Simplii Financial create a compelling experience
                   for the working group of immigrants to help them to build
                   financial confidence and security in Canada?
@@ -638,7 +629,7 @@ export default function SimpliiFinancial() {
 
           <Reveal>
             <CaseStudyNextNav
-              previous={{ label: "Nokia", href: "/nokia" }}
+              previous={{ label: "SG Live Interpreter", href: "/sg" }}
               next={{
                 label: "Strange Sounds From Beyond",
                 href: "/ssfb",
