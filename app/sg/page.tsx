@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: "starting-point", label: "Where I started" },
+  { id: "first-run", label: "First run" },
   { id: "home", label: "Home" },
   { id: "live-screen", label: "Live interpreting" },
   { id: "latency", label: "Latency" },
@@ -26,7 +27,9 @@ const SECTIONS = [
   { id: "failure-states", label: "Errors" },
   { id: "history", label: "History" },
   { id: "note-detail", label: "Saved conversations" },
+  { id: "settings", label: "Settings" },
   { id: "mobile-and-handoff", label: "Mobile and handoff" },
+  { id: "outcome", label: "What shipped" },
   { id: "reflection", label: "Reflection" },
 ];
 
@@ -131,7 +134,7 @@ const SLIDES: Mapping[] = [
     problem: "System messages in the reading area",
     detail: "A long “preparing the speaker’s voice…” message sat where the conversation should be.",
     fix: "The transcript starts immediately",
-    why: "Voice preparation happens in the background. The reading area is only for what people said.",
+    why: "Voice preparation became a single quiet line above the transcript, and captions start right away instead of waiting for it.",
   },
 ];
 
@@ -242,9 +245,10 @@ export default function SG() {
           role="UX Designer (Freelance)"
           meta={[
             { label: "Team", value: "Me + 2 developers" },
-            { label: "Year", value: "Dec 1 - 2, 2026" },
+            { label: "Year", value: "December 2026" },
             { label: "Tools", value: "Figma" },
-            { label: "Scale", value: "14 screens → 47 desktop + 19 mobile" },
+            { label: "Scale", value: "27-issue review → 47 desktop + 19 mobile screens" },
+            { label: "Outcome", value: "11 of 27 issues fixed, 12 improved in the team’s build" },
           ]}
           sections={SECTIONS}
         />
@@ -257,12 +261,13 @@ export default function SG() {
             <>
               Two developers had used AI to build a working real-time
               English&ndash;Korean interpreter for SG University lectures
-              and conversations. In two days, I redesigned it from 14
-              generated screens into a 47-screen desktop flow and a
-              19-screen mobile version: a quieter live screen, slides
-              docked beside the transcript, and a designed state for
-              every way the pipeline can fail. It&rsquo;s now being
-              implemented.
+              and conversations. I reviewed it, rated 27 usability issues
+              by severity, then redesigned its 14 generated screens into a
+              47-screen desktop flow and a 19-screen mobile version. In the
+              team&rsquo;s build, 11 of the 27 issues are now fully fixed and
+              12 more are partly improved. The biggest change: new users
+              start interpreting from the home screen instead of being
+              sent to settings first.
             </>
           }
         />
@@ -299,9 +304,10 @@ export default function SG() {
                   <p>
                     Two developers had already built a working version with
                     AI tools. The pipeline worked; the interface was
-                    whatever the AI had generated around it. They asked me
-                    to redesign the product end to end, fast enough that
-                    they could keep building without waiting on me.
+                    whatever the AI had generated around it. They hired me
+                    to review it and then redesign the product end to end,
+                    fast enough that they could keep building without
+                    waiting on me.
                   </p>
                 </div>
               </ProseColumn>
@@ -319,9 +325,17 @@ export default function SG() {
                     I started by using the existing build the way a student
                     would: open it before class, start interpreting, glance
                     at the slides, look back at the conversation afterwards.
-                    Every feature the pipeline supported was on screen, and
-                    all of it had the same visual weight. The generated UI
-                    was organised around how the system works &mdash; STT,
+                    I wrote up everything that got in the way as a UX
+                    review: 27 issues across seven areas (first run, live
+                    interpreting, visual design, history, saved
+                    conversations, settings, and errors), each rated by
+                    severity, with eight marked high.
+                  </>,
+                  <>
+                    The pattern behind most of them was the same. Every
+                    feature the pipeline supported was on screen, and all of
+                    it had the same visual weight. The generated UI was
+                    organised around how the system works &mdash; STT,
                     translation, TTS, latency &mdash; not around what a
                     person is trying to do at each moment.
                   </>,
@@ -334,6 +348,44 @@ export default function SG() {
                   </>,
                 ]}
               />
+            </Reveal>
+          </div>
+
+          <div className="mt-16">
+            <Reveal>
+              <div>
+                <CaseStudySection
+                  divider
+                  id="first-run"
+                  title="First run: no detour through settings"
+                  paragraphs={[
+                    <>
+                      The original sent every new user to a technical
+                      settings page before they could interpret anything,
+                      full of options most people never need to touch.
+                      Most people only need to answer one question to get
+                      started: which two languages?
+                    </>,
+                    <>
+                      So the first screen became the home screen. You pick
+                      the two languages and press Start. The browser asks
+                      for the microphone only at that moment, when the
+                      reason is obvious, and Allow goes straight into live
+                      interpreting. If the microphone is blocked, the live
+                      screen says so and explains how to allow it.
+                    </>,
+                  ]}
+                />
+                <div className="mt-8">
+                  <CaseStudyFigure
+                    src="/images/sg-mic-permission-en.webp"
+                    alt="First run: the home screen with the browser's microphone permission prompt open after pressing Start"
+                    width={1440}
+                    height={880}
+                    frame
+                  />
+                </div>
+              </div>
             </Reveal>
           </div>
 
@@ -362,9 +414,21 @@ export default function SG() {
             <ProseColumn className="copy-body mt-10 text-body">
               <p>
                 People shouldn&rsquo;t have to read past the
-                system&rsquo;s diagnostics to find what was just said.
+                system&rsquo;s diagnostics to find what was just said. Even
+                while the app is still learning a speaker&rsquo;s voice,
+                captions start right away, with one quiet line explaining
+                that spoken translations will follow in a few seconds.
               </p>
             </ProseColumn>
+            <div className="mt-8">
+              <CaseStudyFigure
+                src="/images/sg-voice-preparing-en.webp"
+                alt="Live interpreting at four seconds in: a one-line note says the app is learning the speaker's voice, while captions already appear below it"
+                width={1440}
+                height={900}
+                frame
+              />
+            </div>
           </Comparison>
 
           <Comparison
@@ -464,6 +528,47 @@ export default function SG() {
               <div>
                 <CaseStudySection
                   divider
+                  id="settings"
+                  title="Settings: grouped by what people change"
+                  paragraphs={[
+                    <>
+                      Once settings no longer had to double as onboarding,
+                      they could be organised around how often people touch
+                      them. A status strip at the top shows whether speech
+                      recognition, translation, and voice output are ready,
+                      with one &ldquo;Check again.&rdquo; Below it, Basic
+                      holds the microphone and languages, Voice output holds
+                      everything about the spoken translation, and the
+                      tuning options sit under Recognition accuracy, marked
+                      Advanced.
+                    </>,
+                    <>
+                      Every option got a plain name and a one-line
+                      description of what it changes, such as &ldquo;Noise
+                      filter: sounds that aren&rsquo;t speech won&rsquo;t be
+                      translated.&rdquo; Changes save automatically, so there
+                      is no Save button to forget.
+                    </>,
+                  ]}
+                />
+                <div className="mt-8">
+                  <CaseStudyFigure
+                    src="/images/sg-settings-en.webp"
+                    alt="Redesigned settings: a readiness strip, then Basic (microphone, languages), Voice output (read aloud, voice model, speed, my voice), and an Advanced Recognition accuracy group (translation timing, custom vocabulary, noise filter, latency display)"
+                    width={1440}
+                    height={1966}
+                    frame
+                  />
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="mt-16">
+            <Reveal>
+              <div>
+                <CaseStudySection
+                  divider
                   id="mobile-and-handoff"
                   title="Mobile and handoff"
                   paragraphs={[
@@ -533,11 +638,57 @@ export default function SG() {
             <Reveal>
               <CaseStudySection
                 divider
+                id="outcome"
+                title="What shipped"
+                paragraphs={[
+                  <>
+                    After the handoff, the developers checked their local
+                    PC build against my review. Of the 27 issues, 11 are
+                    fully fixed, 12 are partly improved, and 4 haven&rsquo;t
+                    changed yet.
+                  </>,
+                  <>
+                    <strong className="font-semibold text-ink">Fixed:</strong>{" "}
+                    home-first entry instead of a detour through settings;
+                    a transcript-first live screen with a small voice-output
+                    switch; one &ldquo;Start&rdquo; label everywhere; the
+                    decorative crest card removed so the language picker
+                    leads the home screen; History in the top navigation
+                    with its own list, a working language filter, and
+                    checkboxes only in Edit mode; a centred empty state with
+                    a Start button; and saved conversations without live
+                    controls or a repeated title.
+                  </>,
+                  <>
+                    <strong className="font-semibold text-ink">Partly improved:</strong>{" "}
+                    error messages now tell microphone permission, no sound,
+                    and connection problems apart, each with Try again or
+                    Reconnect, but the old toasts are still there, so one
+                    failure can still trigger more than one alert. Settings
+                    are grouped, though some technical terms and default
+                    dropdowns remain, and Download sits inside the overflow
+                    menu instead of being its own button.
+                  </>,
+                  <>
+                    <strong className="font-semibold text-ink">Not yet:</strong>{" "}
+                    a step-by-step setup guide, one shared language picker
+                    for home and live screens, language tags on history
+                    cards, and a quieter keyboard-shortcut tip.
+                  </>,
+                ]}
+              />
+            </Reveal>
+          </div>
+
+          <div className="mt-16">
+            <Reveal>
+              <CaseStudySection
+                divider
                 id="reflection"
                 title="Reflection"
                 paragraphs={[
                   "AI got the developers to a working product quickly, but it built the interface the way the system is structured: every capability on screen, with equal weight. My job was deciding what each moment is actually for, and giving everything else a quieter place to live.",
-                  "Working in two days alongside an existing build also changed what a useful deliverable looked like. The flow map and the failure states did as much for the developers as the polished screens did, because they answered the questions an AI-generated first version never asks.",
+                  "The changes that shipped fastest were the ones a developer could see in a single screen: a new layout, a clearer label, a control moved. What lagged were changes that also meant taking something out, like the old toasts that now sit next to the new banners. Next time, I’d hand off removals as their own checklist, not just new screens to build.",
                 ]}
               />
             </Reveal>
