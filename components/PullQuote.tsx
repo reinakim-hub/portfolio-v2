@@ -1,12 +1,7 @@
-export default function PullQuote({
-  children,
-  weight = "extrabold",
-}: {
-  children: React.ReactNode;
-  weight?: "bold" | "extrabold";
-}) {
+// Reserved for "How might we" statements only.
+export default function PullQuote({ children }: { children: React.ReactNode }) {
   return (
-    <p className={`text-2xl ${weight === "bold" ? "font-bold" : "font-extrabold"} leading-snug text-accent sm:text-3xl`}>
+    <p className="text-2xl font-bold leading-snug text-accent sm:text-3xl">
       {children}
     </p>
   );

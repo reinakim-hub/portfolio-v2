@@ -6,7 +6,6 @@ import CaseStudySection from "@/components/CaseStudySection";
 import CaseStudyNextNav from "@/components/CaseStudyNextNav";
 import CaseStudySummary from "@/components/CaseStudySummary";
 import ImageGallery from "@/components/ImageGallery";
-import PullQuote from "@/components/PullQuote";
 import ProseColumn from "@/components/ProseColumn";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
@@ -431,13 +430,11 @@ export default function AmINima() {
                   </>,
                 ]}
               />
-              <ProseColumn className="mt-8">
-                <PullQuote>
+              <ProseColumn className="copy-body mt-8 space-y-4 text-body">
+                <p>
                   13 of 14 testers never found their way into the lab
                   without an outside hint.
-                </PullQuote>
-              </ProseColumn>
-              <ProseColumn className="copy-body mt-8 space-y-4 text-body">
+                </p>
                 <p>
                   That lab finding, and others like it, came directly out of
                   the checkbox questions rather than a reading of the prose:

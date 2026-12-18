@@ -206,7 +206,7 @@ export default function SimpliiFinancial() {
           <div className="mt-16">
             <Reveal>
               <ProseColumn>
-                <PullQuote weight="bold">
+                <PullQuote>
                   How might Simplii Financial create a compelling experience
                   for the working group of immigrants to help them to build
                   financial confidence and security in Canada?

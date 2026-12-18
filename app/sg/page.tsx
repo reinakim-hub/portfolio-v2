@@ -8,7 +8,6 @@ import CaseStudySummary from "@/components/CaseStudySummary";
 import CaseStudyFigure from "@/components/CaseStudyFigure";
 import BeforeAfter, { type Mapping } from "@/components/BeforeAfter";
 import ImageGallery from "@/components/ImageGallery";
-import PullQuote from "@/components/PullQuote";
 import ProseColumn from "@/components/ProseColumn";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
@@ -360,11 +359,11 @@ export default function SG() {
               after={shot("live-after", "Redesigned live screen with matching numbers: 1 latency chip and voice switch in the top bar, 2 transcript feed with the current line emphasised, 3 Speak English / Speak Korean controls, 4 Add reference button")}
               items={LIVE}
             />
-            <ProseColumn className="mt-10">
-              <PullQuote>
+            <ProseColumn className="copy-body mt-10 text-body">
+              <p>
                 People shouldn&rsquo;t have to read past the
                 system&rsquo;s diagnostics to find what was just said.
-              </PullQuote>
+              </p>
             </ProseColumn>
           </Comparison>
 

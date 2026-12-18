@@ -261,7 +261,7 @@ export default function Ssfb() {
           <div className="mt-16">
             <Reveal>
               <ProseColumn>
-                <PullQuote weight="bold">
+                <PullQuote>
                   How might we provide compelling experience with sound
                   interaction in order to inspire site visitors unfamiliar
                   with the festival to attend the festival in person?
