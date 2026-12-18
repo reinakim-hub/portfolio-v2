@@ -240,7 +240,7 @@ export default function SG() {
       left={
         <CaseStudySidebar
           name="SG Live Interpreter"
-          role="Product Designer"
+          role="UX Designer (Freelance)"
           meta={[
             { label: "Team", value: "Me + 2 developers" },
             { label: "Year", value: "Dec 1 - 2, 2026" },
