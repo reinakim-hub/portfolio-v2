@@ -162,10 +162,10 @@ export default function AmINima() {
                   </p>
                 </ProseColumn>
                 <ProseColumn className="mt-6">
-                  <PullQuote weight="bold">
+                  <blockquote className="copy-body border-l-2 border-accent pl-5 text-body italic">
                     These examples summarize individual written responses.
                     They do not establish how frequently each view occurred.
-                  </PullQuote>
+                  </blockquote>
                 </ProseColumn>
                 <ProseColumn className="mt-8">
                   <SectionLabel>From the Wave 2 playtest report</SectionLabel>
